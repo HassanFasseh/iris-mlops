@@ -1,0 +1,15 @@
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+# Ajout (hors TP) : chemins relatifs dans coverage.xml.
+# Le rapport est produit sur un runner Linux et lu par SonarQube
+# sur le runner auto-heberge Windows : des chemins absolus ne
+# correspondraient pas.
+[tool.coverage.run]
+relative_files = true
