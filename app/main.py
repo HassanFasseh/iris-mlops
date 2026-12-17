@@ -49,6 +49,28 @@ def describe_measurements(data: IrisInput) -> dict:
     }
 
 
+def size_category(data: IrisInput) -> str:
+    # Experience 4 : SonarQube ignore la couverture si moins de 20 nouvelles lignes
+    petal_area = data.petal_length * data.petal_width
+    sepal_area = data.sepal_length * data.sepal_width
+    total_area = petal_area + sepal_area
+    if total_area < 10:
+        category = "small"
+    elif total_area < 20:
+        category = "medium"
+    elif total_area < 30:
+        category = "large"
+    else:
+        category = "very large"
+    ratio = petal_area / sepal_area
+    if ratio > 0.5:
+        category = category + " (long petals)"
+    elif ratio < 0.1:
+        category = category + " (short petals)"
+    label = category.upper()
+    return label
+
+
 @lru_cache
 def get_model():
     return joblib.load("model.joblib")
