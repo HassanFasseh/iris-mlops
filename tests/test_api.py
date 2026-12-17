@@ -18,7 +18,7 @@ def test_health():
         response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.json()["status"] == "DOWN"
+    assert response.json()["status"] == "UP"
 
 
 def test_prediction():

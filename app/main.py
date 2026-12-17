@@ -26,6 +26,29 @@ class IrisInput(BaseModel):
     petal_width: float
 
 
+def describe_measurements(data: IrisInput) -> dict:
+    # Experience 4 : fonction non couverte par les tests (Quality Gate)
+    values = [
+        data.sepal_length,
+        data.sepal_width,
+        data.petal_length,
+        data.petal_width,
+    ]
+    total = sum(values)
+    mean = total / len(values)
+    minimum = min(values)
+    maximum = max(values)
+    spread = maximum - minimum
+    petal_ratio = data.petal_length / data.petal_width
+    sepal_ratio = data.sepal_length / data.sepal_width
+    return {
+        "mean": mean,
+        "spread": spread,
+        "petal_ratio": petal_ratio,
+        "sepal_ratio": sepal_ratio,
+    }
+
+
 @lru_cache
 def get_model():
     return joblib.load("model.joblib")
